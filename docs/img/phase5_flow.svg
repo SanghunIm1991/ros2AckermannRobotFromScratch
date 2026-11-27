@@ -1,0 +1,62 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 690" width="1280" height="690" font-family="'Noto Sans CJK JP','Noto Sans JP','Hiragino Sans','Yu Gothic',Meiryo,sans-serif" font-size="14" role="img" aria-label="フェーズ5で動かすものと、データの流れ。T1 の Gazebo は、箱を置いた部屋で台車を動かし、LiDAR の距離と関節の状態を出す。T1 の ros_gz_bridge が、それを /scan と /joint_states として ROS 2 へ中継する。T3 の ackermann_odometry（フェーズ3-1）は、/joint_states から位置と向きを積算し、TF の odom → base_footprint を出す。T5 の obstacle_avoider（フェーズ4-2）は、/scan を見て切り返しながら走り続けるように /cmd_vel を送り、T2 の ackermann_drive（フェーズ2-2）が、舵と後輪の指令に直して、中継を通して Gazebo へ送る。T4 の slam_toolbox は、/scan と odom → base_footprint から地図を作って /map に出し、TF の map → odom を出す。T6 の map_saver_cli は、/map を画像（room_boxes.pgm）と YAML（room_boxes.yaml）に保存し、T6 の map_checker（このページで書く）は、保存した地図の壁と箱を、本当の位置と比べる">
+<title>フェーズ5で動かすものと、データの流れ。T1 の Gazebo は、箱を置いた部屋で台車を動かし、LiDAR の距離と関節の状態を出す。T1 の ros_gz_bridge が、それを /scan と /joint_states として ROS 2 へ中継する。T3 の ackermann_odometry（フェーズ3-1）は、/joint_states から位置と向きを積算し、TF の odom → base_footprint を出す。T5 の obstacle_avoider（フェーズ4-2）は、/scan を見て切り返しながら走り続けるように /cmd_vel を送り、T2 の ackermann_drive（フェーズ2-2）が、舵と後輪の指令に直して、中継を通して Gazebo へ送る。T4 の slam_toolbox は、/scan と odom → base_footprint から地図を作って /map に出し、TF の map → odom を出す。T6 の map_saver_cli は、/map を画像（room_boxes.pgm）と YAML（room_boxes.yaml）に保存し、T6 の map_checker（このページで書く）は、保存した地図の壁と箱を、本当の位置と比べる</title>
+<defs><marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#333333"/></marker><marker id="s" viewBox="0 0 10 10" refX="1" refY="5" markerWidth="8" markerHeight="8" orient="auto"><path d="M10,0 L0,5 L10,10 z" fill="#333333"/></marker></defs>
+<rect x="0" y="0" width="1280" height="690" fill="#ffffff"/>
+<g fill="#1a1a1a">
+<path d="M300,75 L500,75" fill="none" stroke="#333333" stroke-width="1.6" marker-end="url(#a)" marker-start="url(#s)"/>
+<path d="M780,50 L980,50" fill="none" stroke="#333333" stroke-width="1.6" marker-end="url(#a)"/>
+<path d="M780,105 L880,105 L880,295 L980,295" fill="none" stroke="#333333" stroke-width="1.6" marker-end="url(#a)"/>
+<path d="M640,130 L640,240" fill="none" stroke="#333333" stroke-width="1.6" marker-end="url(#a)"/>
+<path d="M1120,130 L1120,240" fill="none" stroke="#333333" stroke-width="1.6" marker-end="url(#a)"/>
+<path d="M500,295 L300,295" fill="none" stroke="#333333" stroke-width="1.6" marker-end="url(#a)"/>
+<path d="M300,265 L400,265 L400,105 L500,105" fill="none" stroke="#333333" stroke-width="1.6" marker-end="url(#a)"/>
+<path d="M1120,350 L1120,460" fill="none" stroke="#333333" stroke-width="1.6" marker-end="url(#a)"/>
+<path d="M980,515 L780,515" fill="none" stroke="#333333" stroke-width="1.6" marker-end="url(#a)"/>
+<rect x="20" y="20" width="280" height="110" rx="8" fill="#eef7ee" stroke="#3a8a3a" stroke-width="1.5"/>
+<rect x="500" y="20" width="280" height="110" rx="8" fill="#f3eefa" stroke="#7a5aa6" stroke-width="1.5"/>
+<rect x="980" y="20" width="280" height="110" rx="8" fill="#fff4e5" stroke="#c77d1a" stroke-width="1.5"/>
+<rect x="20" y="240" width="280" height="110" rx="8" fill="#fff4e5" stroke="#c77d1a" stroke-width="1.5"/>
+<rect x="500" y="240" width="280" height="110" rx="8" fill="#fff4e5" stroke="#c77d1a" stroke-width="1.5"/>
+<rect x="980" y="240" width="280" height="110" rx="8" fill="#f3eefa" stroke="#7a5aa6" stroke-width="1.5"/>
+<rect x="500" y="460" width="280" height="110" rx="8" fill="#fff4e5" stroke="#c77d1a" stroke-width="1.5"/>
+<rect x="980" y="460" width="280" height="110" rx="8" fill="#f3eefa" stroke="#7a5aa6" stroke-width="1.5"/>
+<text x="160" y="59" text-anchor="middle" font-weight="bold">Gazebo（T1）</text>
+<text x="160" y="79" text-anchor="middle">箱を置いた部屋で台車を</text>
+<text x="160" y="99" text-anchor="middle">動かし、LiDAR を計算する</text>
+<text x="640" y="59" text-anchor="middle" font-weight="bold">ros_gz_bridge（T1）</text>
+<text x="640" y="79" text-anchor="middle">Gazebo と ROS 2 の間で</text>
+<text x="640" y="99" text-anchor="middle">トピックを中継する</text>
+<text x="1120" y="59" text-anchor="middle" font-weight="bold">ackermann_odometry（T3）</text>
+<text x="1120" y="79" text-anchor="middle">関節の状態から位置と</text>
+<text x="1120" y="99" text-anchor="middle">向きを積算する（フェーズ3-1）</text>
+<text x="160" y="279" text-anchor="middle" font-weight="bold">ackermann_drive（T2）</text>
+<text x="160" y="299" text-anchor="middle">cmd_vel を、舵と後輪の</text>
+<text x="160" y="319" text-anchor="middle">指令に直す（フェーズ2-2）</text>
+<text x="640" y="279" text-anchor="middle" font-weight="bold">obstacle_avoider（T5）</text>
+<text x="640" y="299" text-anchor="middle">切り返しながら</text>
+<text x="640" y="319" text-anchor="middle">走り続ける（フェーズ4-2）</text>
+<text x="1120" y="279" text-anchor="middle" font-weight="bold">slam_toolbox（T4）</text>
+<text x="1120" y="299" text-anchor="middle">走りながら地図を作り、</text>
+<text x="1120" y="319" text-anchor="middle">map → odom を出す</text>
+<text x="640" y="499" text-anchor="middle" font-weight="bold">map_checker（T6）</text>
+<text x="640" y="519" text-anchor="middle">地図の壁と箱を</text>
+<text x="640" y="539" text-anchor="middle">本当の位置と比べる</text>
+<text x="1120" y="499" text-anchor="middle" font-weight="bold">map_saver_cli（T6）</text>
+<text x="1120" y="519" text-anchor="middle">/map を、画像と</text>
+<text x="1120" y="539" text-anchor="middle">YAML に保存する</text>
+<text x="400" y="67" text-anchor="middle" font-size="13">センサの値・指令</text>
+<text x="880" y="42" text-anchor="middle" font-size="13">/joint_states</text>
+<text x="830" y="97" text-anchor="middle" font-size="13">/scan</text>
+<text x="648" y="185" text-anchor="start" font-size="13">/scan</text>
+<text x="1112" y="185" text-anchor="end" font-size="13">TF odom → base_footprint</text>
+<text x="400" y="287" text-anchor="middle" font-size="13">/cmd_vel</text>
+<text x="392" y="185" text-anchor="end" font-size="13">舵と後輪の指令</text>
+<text x="1128" y="405" text-anchor="start" font-size="13">/map</text>
+<text x="880" y="507" text-anchor="middle" font-size="13">画像と YAML</text>
+<rect x="40" y="597" width="20" height="14" rx="3" fill="#fff4e5" stroke="#c77d1a" stroke-width="1.5"/>
+<text x="68" y="610">自作のノード・プログラム</text>
+<rect x="520" y="597" width="20" height="14" rx="3" fill="#f3eefa" stroke="#7a5aa6" stroke-width="1.5"/>
+<text x="548" y="610">ROS 2 のノード</text>
+<rect x="1000" y="597" width="20" height="14" rx="3" fill="#eef7ee" stroke="#3a8a3a" stroke-width="1.5"/>
+<text x="1028" y="610">Gazebo（シミュレータ）</text>
+</g></svg>
