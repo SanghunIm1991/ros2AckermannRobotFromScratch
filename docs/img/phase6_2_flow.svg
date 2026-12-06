@@ -1,0 +1,64 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1330 690" width="1330" height="690" font-family="'Noto Sans CJK JP','Noto Sans JP','Hiragino Sans','Yu Gothic',Meiryo,sans-serif" font-size="14" role="img" aria-label="フェーズ6-2で動かすものと、データの流れ。T1 の Gazebo と ros_gz_bridge は、箱を置いた部屋で台車を動かし、/joint_states・/scan・/ground_truth/odom を ROS 2 へ中継する。T3 の ackermann_odometry は、/joint_states から TF の odom → base_footprint を出す。T4 の map_server と amcl は、保存した地図を /map に出し、/scan と odom → base_footprint から地図の上の台車の位置を推定して、TF の map → odom を出す。T6 の RViz2 で目的地を与えると、/goal_pose に出る。T4 の Nav2 の bt_navigator が、それを受けて、計画・追従・回復を順に頼み、追従器と回復の動作が /cmd_vel を出す。T2 の ackermann_drive は、/cmd_vel を舵の角度と後輪の速さに直して、Gazebo の台車を動かす。Nav2 は、/scan と TF・/map も受けて、コストマップを作る。T5 の goal_monitor（このページで書く）は、/goal_pose と、/ground_truth/odom と、Nav2 のアクションの状態を受け、目的が終わるたびに、着いた誤差と、壁・箱との隙間を判定する。また、3つの目的地の目印を /nav_targets に出し、RViz2 が表示する。RViz2 が表示に受ける /map・/scan・/plan の矢印は、図を簡単にするため描いていない">
+<title>フェーズ6-2で動かすものと、データの流れ。T1 の Gazebo と ros_gz_bridge は、箱を置いた部屋で台車を動かし、/joint_states・/scan・/ground_truth/odom を ROS 2 へ中継する。T3 の ackermann_odometry は、/joint_states から TF の odom → base_footprint を出す。T4 の map_server と amcl は、保存した地図を /map に出し、/scan と odom → base_footprint から地図の上の台車の位置を推定して、TF の map → odom を出す。T6 の RViz2 で目的地を与えると、/goal_pose に出る。T4 の Nav2 の bt_navigator が、それを受けて、計画・追従・回復を順に頼み、追従器と回復の動作が /cmd_vel を出す。T2 の ackermann_drive は、/cmd_vel を舵の角度と後輪の速さに直して、Gazebo の台車を動かす。Nav2 は、/scan と TF・/map も受けて、コストマップを作る。T5 の goal_monitor（このページで書く）は、/goal_pose と、/ground_truth/odom と、Nav2 のアクションの状態を受け、目的が終わるたびに、着いた誤差と、壁・箱との隙間を判定する。また、3つの目的地の目印を /nav_targets に出し、RViz2 が表示する。RViz2 が表示に受ける /map・/scan・/plan の矢印は、図を簡単にするため描いていない</title>
+<defs><marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#333333"/></marker><marker id="s" viewBox="0 0 10 10" refX="1" refY="5" markerWidth="8" markerHeight="8" orient="auto"><path d="M10,0 L0,5 L10,10 z" fill="#333333"/></marker></defs>
+<rect x="0" y="0" width="1330" height="690" fill="#ffffff"/>
+<g fill="#1a1a1a">
+<path d="M550,75 L350,75" fill="none" stroke="#333333" stroke-width="1.6" marker-end="url(#a)"/>
+<path d="M830,75 L1030,75" fill="none" stroke="#333333" stroke-width="1.6" marker-end="url(#a)"/>
+<path d="M1170,130 L1170,240" fill="none" stroke="#333333" stroke-width="1.6" marker-end="url(#a)"/>
+<path d="M830,115 L960,115 L960,270 L1030,270" fill="none" stroke="#333333" stroke-width="1.6" marker-end="url(#a)"/>
+<path d="M830,125 L890,125 L890,485 L830,485" fill="none" stroke="#333333" stroke-width="1.6" marker-end="url(#a)"/>
+<path d="M1170,350 L1170,545 L830,545" fill="none" stroke="#333333" stroke-width="1.6" marker-end="url(#a)"/>
+<path d="M690,460 L690,350" fill="none" stroke="#333333" stroke-width="1.6" marker-end="url(#a)"/>
+<path d="M690,240 L690,130" fill="none" stroke="#333333" stroke-width="1.6" marker-end="url(#a)"/>
+<path d="M154,240 L154,130" fill="none" stroke="#333333" stroke-width="1.6" marker-end="url(#a)"/>
+<path d="M266,130 L266,240" fill="none" stroke="#333333" stroke-width="1.6" marker-end="url(#a)"/>
+<path d="M266,350 L266,490 L550,490" fill="none" stroke="#333333" stroke-width="1.6" marker-end="url(#a)"/>
+<path d="M550,545 L35,545 L35,75 L70,75" fill="none" stroke="#333333" stroke-width="1.6" marker-end="url(#a)"/>
+<rect x="70" y="20" width="280" height="110" rx="8" fill="#fff4e5" stroke="#c77d1a" stroke-width="1.5"/>
+<rect x="550" y="20" width="280" height="110" rx="8" fill="#eef7ee" stroke="#3a8a3a" stroke-width="1.5"/>
+<rect x="1030" y="20" width="280" height="110" rx="8" fill="#fff4e5" stroke="#c77d1a" stroke-width="1.5"/>
+<rect x="70" y="240" width="280" height="110" rx="8" fill="#f3eefa" stroke="#7a5aa6" stroke-width="1.5"/>
+<rect x="550" y="240" width="280" height="110" rx="8" fill="#fff4e5" stroke="#c77d1a" stroke-width="1.5"/>
+<rect x="1030" y="240" width="280" height="110" rx="8" fill="#f3eefa" stroke="#7a5aa6" stroke-width="1.5"/>
+<rect x="550" y="460" width="280" height="110" rx="8" fill="#f3eefa" stroke="#7a5aa6" stroke-width="1.5"/>
+<text x="210" y="59" text-anchor="middle" font-weight="bold">goal_monitor（T5）</text>
+<text x="210" y="79" text-anchor="middle">着いた誤差と、壁・箱との</text>
+<text x="210" y="99" text-anchor="middle">隙間を判定する</text>
+<text x="690" y="59" text-anchor="middle" font-weight="bold">Gazebo・ros_gz_bridge（T1）</text>
+<text x="690" y="79" text-anchor="middle">箱を置いた部屋で台車を</text>
+<text x="690" y="99" text-anchor="middle">動かし、値を中継する</text>
+<text x="1170" y="59" text-anchor="middle" font-weight="bold">ackermann_odometry（T3）</text>
+<text x="1170" y="79" text-anchor="middle">関節の状態から位置と</text>
+<text x="1170" y="99" text-anchor="middle">向きを積算する（フェーズ3-1）</text>
+<text x="210" y="279" text-anchor="middle" font-weight="bold">RViz2（T6）</text>
+<text x="210" y="299" text-anchor="middle">地図と経路を表示し、</text>
+<text x="210" y="319" text-anchor="middle">目的地を与える</text>
+<text x="690" y="279" text-anchor="middle" font-weight="bold">ackermann_drive（T2）</text>
+<text x="690" y="299" text-anchor="middle">(v, ω) を舵の角度と</text>
+<text x="690" y="319" text-anchor="middle">後輪の速さに直す（フェーズ2-2）</text>
+<text x="1170" y="279" text-anchor="middle" font-weight="bold">map_server・amcl（T4）</text>
+<text x="1170" y="299" text-anchor="middle">地図を出し、地図の上の</text>
+<text x="1170" y="319" text-anchor="middle">台車の位置を推定する</text>
+<text x="690" y="499" text-anchor="middle" font-weight="bold">Nav2（T4）</text>
+<text x="690" y="519" text-anchor="middle">bt_navigator が、計画・</text>
+<text x="690" y="539" text-anchor="middle">追従・回復を順に頼む</text>
+<text x="450" y="67" text-anchor="middle" font-size="13">/ground_truth/odom</text>
+<text x="930" y="67" text-anchor="middle" font-size="13">/joint_states</text>
+<text x="1162" y="185" text-anchor="end" font-size="13">TF odom → base_footprint</text>
+<text x="895" y="107" text-anchor="middle" font-size="13">/scan</text>
+<text x="882" y="405" text-anchor="end" font-size="13">/scan</text>
+<text x="1030" y="537" text-anchor="middle" font-size="13">TF map → odom・/map</text>
+<text x="698" y="405" text-anchor="start" font-size="13">/cmd_vel</text>
+<text x="698" y="185" text-anchor="start" font-size="13">舵と後輪の指令</text>
+<text x="146" y="185" text-anchor="end" font-size="13">/goal_pose</text>
+<text x="274" y="185" text-anchor="start" font-size="13">/nav_targets</text>
+<text x="408" y="482" text-anchor="middle" font-size="13">/goal_pose</text>
+<text x="332.5" y="537" text-anchor="middle" font-size="13">アクションの状態</text>
+<rect x="90" y="597" width="20" height="14" rx="3" fill="#fff4e5" stroke="#c77d1a" stroke-width="1.5"/>
+<text x="118" y="610">自作のノード</text>
+<rect x="570" y="597" width="20" height="14" rx="3" fill="#f3eefa" stroke="#7a5aa6" stroke-width="1.5"/>
+<text x="598" y="610">ROS 2 のノード・ツール</text>
+<rect x="1050" y="597" width="20" height="14" rx="3" fill="#eef7ee" stroke="#3a8a3a" stroke-width="1.5"/>
+<text x="1078" y="610">Gazebo（シミュレータ）と中継</text>
+</g></svg>
