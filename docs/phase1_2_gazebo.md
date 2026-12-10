@@ -170,7 +170,7 @@ $ ros2 pkg prefix ros_gz_bridge
 sudo apt install ros-jazzy-ros-gz
 ```
 
-**期待する結果**: 導入が終わった後、上の3つのコマンドで、Gazebo の版と `/opt/ros/jazzy` が出る。
+**期待する結果**: 導入が終わった後、**新しいターミナルを開いて**（`gz` のコマンドを読み込み直すため）上の3つのコマンドを実行すると、Gazebo の版と `/opt/ros/jazzy` が出る（導入の前から開いていたターミナルでは、`gz: command not found` のままになることがある）。
 
 ## 5. 台車の模型に、重さ・ぶつかる形・Gazebo の設定を足す
 
@@ -935,6 +935,7 @@ $ gz model -m ackermann_car -p
 
 ## 9. つまずきやすい点
 
+- **Gazebo のウィンドウが開かない**: WSL2 では、ウィンドウは WSLg という仕組みで Windows 側に表示される。確かめ方と直し方は、フェーズ1-1の10節の「RViz2 のウィンドウが開かない」と同じである（`echo $DISPLAY` が何も表示しなければ、Windows 側で `wsl --update` と `wsl --shutdown` の後に Ubuntu を開き直す）。ウィンドウが開かなくても、7-1節の画面なしの起動（`gz_args:='-r -s empty.sdf'`）で、このページの手順はすべて進められる。
 - **台車が地面をすり抜けて落ちる**: `collision` を書いていないリンクは、地面とぶつからない。車輪の `collision` を確かめる。`gz model -m ackermann_car -p` の z が負の向きに増え続けていれば、落ちている。
 - **台車が震える、跳ねる、勝手に滑り出す**: 慣性の値の桁を間違えると、起こりやすい。慣性を手で書かずに、2-2節の公式で計算する。5-4節の `gz sdf -p` で、`mass` と `inertia` の値を確かめられる。
 - **舵の部品が無い、舵が動かない**: 舵の部品の `inertial` を書き忘れると、2-3節のとおり、Gazebo への変換のときにリンクが捨てられ、舵の関節が無くなる。5-4節の `gz sdf -p ... | grep '<link name'` で、`front_left_steer_link` と `front_right_steer_link` があるかを確かめる。

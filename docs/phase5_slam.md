@@ -230,7 +230,7 @@ import sys
 
 import yaml
 
-# 障害物の部屋（room_boxes.sdf）の壁の内側の面と、箱の4つの面。名前 → 線分（(x0, y0), (x1, y1)）の並び
+# 箱を置いた部屋（room_boxes.sdf）の壁の内側の面と、箱の4つの面。名前 → 線分（(x0, y0), (x1, y1)）の並び
 ROOM_BOXES = {
     'wall_back': [((-1.5, -1.5), (-1.5, 1.5))],
     'wall_front': [((2.5, -1.5), (2.5, 1.5))],
@@ -884,18 +884,19 @@ rviz2 --ros-args -p use_sim_time:=true
 
 ## 8. つまずきやすい点
 
-- **T4 に `Registering sensor` の行が出ず、地図ができない**: `/scan` か、TF の `odom → base_footprint` が届いていない。T3 のオドメトリのノードを起動しているか、`ros2 topic hz /scan` で LiDAR の値が届いているか（フェーズ4-1の8節）を確かめる。T1 で `world:=` を付け忘れると、フェーズ4-1の部屋（箱が無い）が開く。
+- **T4 に `Registering sensor` の行が出ず、地図ができない**: `/scan` か、TF の `odom → base_footprint` が届いていない。T3 のオドメトリのノードを起動しているか、`ros2 topic hz /scan` で LiDAR の値が届いているか（フェーズ4-1の8節）を確かめる。
 - **`tf2_echo map …` が `Invalid frame ID "map" passed to canTransform argument target_frame - frame does not exist` を出し続ける**: `slam_toolbox` が `map` をまだ出していない。起動の直後は、最初の走査を受けるまで、この表示が数回出るのは正常である。出続けるときは、上の項目と同じく、`/scan` と TF を確かめる。
 - **`slam_toolbox` が、TF の時刻が古い・新しすぎるという警告を出す**: `use_sim_time` が、ノードによって違う。5-3節の launch のとおり、`slam_toolbox` に `use_sim_time` を `true` で渡しているかを確かめる。
 - **地図が二重になる、壁が何本も描かれる**: 走査の重ね合わせが、オドメトリのずれを直しきれていない。台車を速く走らせすぎる（6-3節で、`speed` を大きくした等）と起きやすい。地図を作り直し、ゆっくり走らせる。
 - **`map_saver_cli` が `Failed to spin map subscription` で終わる**: 決めた時間の間に `/map` を受け取れなかった。`slam_toolbox`（T4）が動いているかを確かめ、6-4節のとおり `save_map_timeout` を付けて（PC が重いときは、10.0 等に延ばして）、もう一度保存する。
 - **`map_checker` が、前の壁か左の壁の `coverage` を小さく出して `NG` になる**: 2-6節の不具合で、地図の +x・+y の端の壁が欠けた。6-4節のとおり、T1 から起動し直して、地図を作り直す。
+- **`map_checker` が、箱（`box_a`・`box_b`）の面だけを `NG` にする**: 地図に箱が写っていない。T1 で `world:=` を付け忘れると、フェーズ4-1の部屋（箱が無い）が開く。`/scan` と TF は届くので、地図はできるが、箱の無い地図になる。T1 を `world:=` を付けて起動し直し、地図を作り直す。
 - **`map_checker` の `max_error` が、すべての面で大きい**: 地図の `map` が、部屋の座標とずれている。`map` は、`slam_toolbox` を起動した時点の `odom` に重なる（2-3節）ので、台車を走らせてから `slam_toolbox` を起動した、`slam_toolbox` だけを起動し直した、などで、その時点のオドメトリのずれが、そのまま地図のずれになる。T1 から起動し直し、台車を走らせる前に T4 を起動する。
 - **`map_checker` が `FileNotFoundError` で終わる**: YAML のパスか、YAML の `image` に書かれた画像のファイルが無い。画像は、YAML と同じフォルダから探すので、YAML と画像を、別々のフォルダに動かさない。
 
 ## 次へ
 
-[フェーズ6-1](phase6_1_nav2_setup.md) で、Nav2 を導入して台車に合わせて設定し、このページで保存した地図の上で、経路を計画させる。フェーズ6-2（作成中）で、台車を目的地まで自律で走らせる。
+[フェーズ6-1](phase6_1_nav2_setup.md) で、Nav2 を導入して台車に合わせて設定し、このページで保存した地図の上で、経路を計画させる。[フェーズ6-2](phase6_2_navigate.md)（ゴール）で、台車を目的地まで自律で走らせる。
 
 ## 出典
 

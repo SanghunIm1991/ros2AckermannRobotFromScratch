@@ -20,7 +20,7 @@
 
 **完了条件**:
 
-- `v`＝0.2 m/s、`ω`＝0.4 rad/s の指令で、コントローラが出す舵の角度の指令（`steering_angle_command`）と後輪の速さの指令（`linear_velocity_command`）が、フェーズ2-1の値（右 0.332・左 0.444 rad、右 5.800・左 4.200 rad/s）と、小数点以下3桁で一致する（6-2節）。
+- `v`＝0.2 m/s、`ω`＝0.4 rad/s の指令で、コントローラが出す舵の角度の指令（`steering_angle_command`）と後輪の速さの指令（`linear_velocity_command`）が、フェーズ2-1の値（右 0.332・左 0.444 rad、右 5.800・左 4.200 rad/s）と、小数点以下3桁で一致する（6-2節）。舵は、フェーズ2-1の6-1節の課題1（半径 0.5 m の円）の値で、後輪は、その課題の値を、`v` が2倍なので2倍にしたもの（右の 5.8 rad/s は、フェーズ2-2の6-2節にも出る）。
 - 同じ指令で1周以上（約20秒以上）走らせたとき、コントローラのオドメトリと真の位置の差が、走った距離の5%以内に収まる（6-3節）。
 - 走らせた後の、コントローラのオドメトリの位置と自作のオドメトリの位置の差が 0.01 m より小さい（6-3節）。
 
@@ -88,7 +88,7 @@ ros2_control の仕組みは、親プロジェクトの間章の [5-1節](https:
 
 `ackermann_steering_controller` は、`v`・`ω` の指令を、次の順に計算する（ソースのコードを読んでまとめた。出典を参照）。
 
-1. 自転車モデルの舵の角度 $\phi = \arctan(\omega L / v)$ を求める。 $\tan\phi = L \omega / v = L \kappa$ なので、フェーズ2-1の2-2節の、曲率で書いた自転車モデルの角度と同じである。
+1. 自転車モデルの舵の角度 $\phi = \arctan(\omega L / v)$ を求める。 $\tan\phi = L \omega / v = L \kappa$ なので、フェーズ2-1の2-2節の、曲率で書いた自転車モデルの角度と同じである（フェーズ0・2-1では、この角度を $\delta$ と書いた。このページでは、左右の舵の角度と区別するために $\phi$ と書く）。
 2. 左右の舵の角度を、 $\phi$ から求める。式を変形すると、
 
 $$\tan\delta_{left} = \frac{L \tan\phi}{L - (W/2) \tan\phi} = \frac{L \kappa}{1 - \kappa W/2}, \qquad \tan\delta_{right} = \frac{L \kappa}{1 + \kappa W/2}$$
@@ -594,7 +594,7 @@ T4 の `--ros-args` の後の `-r` は、名前の付け替え（リマップ）
 
 `[WARN]` の行（`The resource manager is not yet initialized`・`Desired controller update period (0.01 s) is slower than the gazebo simulation period (0.001 s).`・`No clock received, using time argument instead!` 等）も出るが、起動の途中の待ち合わせや、コントローラの周期が物理の計算の刻みより長いこと、シミュレーションの時刻が届く前に1回動いたことの知らせで、この構成では問題ない。
 
-T2 と T3・T4 の表示は、フェーズ3-1の6-1節と同じである（T4 の行は、ノードの名前が `odom_error_ctrl` になる）。
+T2 の表示はフェーズ3-1の6-1節の T3 と、T3・T4 の表示は同じ節の T4 と同じである（T4 の行は、ノードの名前が `odom_error_ctrl` になる）。
 
 T6 で、トピックと関節の状態を確かめる。
 
@@ -863,7 +863,7 @@ steering_angle_command:
 - 1.9513027039072615
 ```
 
-- **`steering_angle_command`**: `v`＝0 なので、2-2節の $\phi = \arctan(\omega L / v)$ が $\pi/2$（真横）になり、右 1.19 rad・左 1.95 rad という、上限 0.6 rad を大きく超える角度を指令している。
+- **`steering_angle_command`**: `v`＝0 なので、2-2節の $\phi = \arctan(\omega L / v)$ が $\pi/2$（真横）になり、右 1.19 rad・左 1.95 rad という、上限 0.6 rad を大きく超える角度を指令している。左の 1.95 rad は $\pi - 1.19$ で、車輪の向きの線としては −1.19 rad と同じになる（フェーズ0の2-3節の、左右を互いに逆の向きに約 1.19 rad 切る形。コントローラの計算では、左だけが反対の向きの値で出ている）。
 - **`steer_positions`**: 実際の舵は、模型の関節の上限で、左右とも 0.6 rad で止まっている。
 - **`linear_velocity_command`**: 後輪の速さは `v` に比例するので0で、台車は動かない（アッカーマン式の台車は、その場で向きを変えられない）。
 
