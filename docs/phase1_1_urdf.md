@@ -3,7 +3,7 @@
 [学習計画](learning_plan.md) のフェーズ1の前半。[フェーズ0](phase0_overview.md) の2節で見たアッカーマン式の台車を、ロボットの部品と関節を書く形式 **URDF** で書き、ROS 2 の中で、部品ごとの位置（TF）として扱えるようにする。この台車の模型は、フェーズ1-2で Gazebo に出して動かし、フェーズ2以降の運動学・オドメトリ・センサのすべての土台になる。新しい概念は、**関節と TF の木**の1つである。
 
 - 想定環境: Ubuntu 24.04、ROS 2 Jazzy（画面を使う。RViz2 と、スライダーのウィンドウを開く）
-- 前提: [フェーズ0](phase0_overview.md)。環境構築（手順書は作成中。ROS 2 Jazzy が入っていればよい。4-1節で、使うパッケージを確かめる）。親プロジェクトの [フェーズ2](https://github.com/SanghunIm1991/ros2MinimalPhysicalAi/blob/main/docs/phase2_packages.md) の2-1・2-2・2-4・2-5節（ワークスペースを作り、Python のパッケージを作って、ビルドし、環境に登録する）と、[フェーズ4](https://github.com/SanghunIm1991/ros2MinimalPhysicalAi/blob/main/docs/phase4_launch.md) の4-1節（Python 形式の launch のファイル）
+- 前提: [フェーズ0](phase0_overview.md)。[環境構築](setup_ros2_gazebo.md)（2節の ROS 2 Jazzy まででよい。4-1節で、使うパッケージを確かめる）。親プロジェクトの [フェーズ2](https://github.com/SanghunIm1991/ros2MinimalPhysicalAi/blob/main/docs/phase2_packages.md) の2-1・2-2・2-4・2-5節（ワークスペースを作り、Python のパッケージを作って、ビルドし、環境に登録する）と、[フェーズ4](https://github.com/SanghunIm1991/ros2MinimalPhysicalAi/blob/main/docs/phase4_launch.md) の4-1節（Python 形式の launch のファイル）
 - 所要の目安: 1〜2コマ
 - 言語: 台車の模型は xacro（XML）、launch のファイルは Python
 
@@ -681,6 +681,7 @@ RViz2 は、設定のファイルを渡さずに起動すると、格子（Grid�
 - **車輪だけが描かれない、または原点に集まる**: `/joint_states` を送るノードが起動していないと、動く関節の先のリンクの TF が計算されない。`ros2 node list` に `joint_state_publisher`（または `joint_state_publisher_gui`）があるかを確かめる。
 - **車輪が、円板を地面に平らに寝かせた向きで描かれる**: 円柱の `visual` の `origin` の `rpy` を書き忘れると、円柱の軸が z 向き（上向き）のままになり、車輪の円板が横倒しになって、地面と平行に描かれる。
 - **xacro の式やマクロが展開されない**: `${...}` の式は、ファイルを `xacro` のコマンドで展開したときだけ計算される。`.urdf.xacro` のファイルを、展開せずに `robot_state_publisher` に渡すと、`${wheelbase}` のような文字がそのまま残り、誤りになる。また、`<robot>` に `xmlns:xacro="http://www.ros.org/wiki/xacro"` を書き忘れると、`xacro:` で始まる要素（`xacro:property`・`xacro:macro` 等）が XML として読めず、`xacro` が誤りを表示する。
+- **RViz2 のウィンドウが開かない**: WSL2 では、ウィンドウは WSLg という仕組みで Windows 側に表示される。`echo $DISPLAY` が何も表示しない場合は、WSLg が働いていない。Windows 側で `wsl --update` を実行して WSL を新しくし、`wsl --shutdown` の後に Ubuntu を開き直す。確かめ方の詳しい手順は、親プロジェクトの [フェーズ1の1-2節](https://github.com/SanghunIm1991/ros2MinimalPhysicalAi/blob/main/docs/phase1_cli_turtlesim.md)（参考）にある。
 - **ファイルを直したのに反映されない**: `--symlink-install` でビルドしていれば、`urdf/` と `launch/` のファイルの直しは、ビルドし直さずに、launch を起動し直すだけで反映される。新しいファイルを足したとき（`glob` で拾われるファイルが増えたとき）は、もう一度ビルドする。
 
 ## 次へ

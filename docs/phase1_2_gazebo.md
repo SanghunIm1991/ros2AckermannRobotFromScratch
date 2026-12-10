@@ -3,7 +3,7 @@
 [学習計画](learning_plan.md) のフェーズ1の後半。[フェーズ1-1](phase1_1_urdf.md) で URDF に書いた台車に、重さ・慣性・ぶつかる形を足して、物理を計算するシミュレータ **Gazebo** の中に出す。さらに、舵と後輪の関節を動かすプラグインを付け、ROS 2 のトピックから舵の角度と後輪の速さを指令して、台車が指令どおりに動くことを確かめる。ここで作る「関節に指令を送るトピック」と「関節の状態のトピック」は、フェーズ2の運動学のノードと、フェーズ3のオドメトリのノードが、そのまま使う。新しい概念は、**物理の模型（慣性・衝突）と関節の制御**の1つである。
 
 - 想定環境: Ubuntu 24.04、ROS 2 Jazzy、Gazebo Harmonic（画面を使う。Gazebo のウィンドウを開く）
-- 前提: [フェーズ1-1](phase1_1_urdf.md)（このページは、フェーズ1-1で作ったパッケージ `ackermann_description` を直して使う）。環境構築（手順書は作成中。ROS 2 Jazzy と、Gazebo Harmonic と `ros-jazzy-ros-gz` が入っていればよい。4-1節で、使うパッケージを確かめる）。親プロジェクトの [フェーズ2](https://github.com/SanghunIm1991/ros2MinimalPhysicalAi/blob/main/docs/phase2_packages.md) の2-1・2-2・2-4・2-5節と、[フェーズ4](https://github.com/SanghunIm1991/ros2MinimalPhysicalAi/blob/main/docs/phase4_launch.md) の4-1節（フェーズ1-1と同じ）
+- 前提: [フェーズ1-1](phase1_1_urdf.md)（このページは、フェーズ1-1で作ったパッケージ `ackermann_description` を直して使う）。[環境構築](setup_ros2_gazebo.md) の3節（Gazebo Harmonic と `ros-jazzy-ros-gz`。4-1節で、使うパッケージを確かめる）。親プロジェクトの [フェーズ2](https://github.com/SanghunIm1991/ros2MinimalPhysicalAi/blob/main/docs/phase2_packages.md) の2-1・2-2・2-4・2-5節と、[フェーズ4](https://github.com/SanghunIm1991/ros2MinimalPhysicalAi/blob/main/docs/phase4_launch.md) の4-1節（フェーズ1-1と同じ）
 - 所要の目安: 1〜2コマ
 - 言語: 台車の模型は xacro（XML）、中継の設定は YAML、launch のファイルは Python
 

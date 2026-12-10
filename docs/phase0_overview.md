@@ -290,7 +290,7 @@ flowchart TB
 
 ## 次へ
 
-学習計画（[`docs/learning_plan.md`](learning_plan.md)）の次の段階は、環境構築（ROS 2 Jazzy と Gazebo Harmonic を用意する）と、フェーズ1-1（URDF で台車の形と関節を書き、RViz2 で見る）である。それぞれの手順書は作成中で、できたら README の「読む順番」に足す。
+学習計画（[`docs/learning_plan.md`](learning_plan.md)）の次の段階は、[環境構築](setup_ros2_gazebo.md)（ROS 2 Jazzy と Gazebo Harmonic を用意する）と、[フェーズ1-1](phase1_1_urdf.md)（URDF で台車の形と関節を書き、RViz2 で見る）である。
 
 ## 出典
 

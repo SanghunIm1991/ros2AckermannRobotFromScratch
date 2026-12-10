@@ -44,8 +44,8 @@
 
 ### 環境構築
 
-- **内容**: WSL2・Ubuntu 24.04・ROS 2 Jazzy の導入は、詳しい説明を親プロジェクトの [環境構築の手順書](https://github.com/SanghunIm1991/ros2MinimalPhysicalAi/blob/main/docs/setup_wsl2_ros2.md) に任せ、この教材の手順書には最低限の実行の手順（コマンドと期待する結果）だけを載せる。Gazebo（`ros-jazzy-ros-gz`）の導入と確かめ方は、この教材の手順書で書く。Nav2 と `slam_toolbox` は、使うフェーズで導入する。
-- **完了条件**: `gz sim --version` が Harmonic の版（8.x）を表示し、`ros2 pkg list` に `ros_gz_sim` と `ros_gz_bridge` が出る。
+- **内容**: WSL2・Ubuntu 24.04・ROS 2 Jazzy の導入は、詳しい説明を親プロジェクトの [環境構築の手順書](https://github.com/SanghunIm1991/ros2MinimalPhysicalAi/blob/main/docs/setup_wsl2_ros2.md) に任せ、この教材の手順書には、入ったかを確かめるコマンドと期待する結果だけを載せる（2026-12-10）。Gazebo（`ros-jazzy-ros-gz`）の導入と確かめ方は、この教材の手順書で書く。Nav2 と `slam_toolbox` は、使うフェーズで導入する。
+- **完了条件**: 新しいターミナルで `printenv ROS_DISTRO` が `jazzy` を表示し（手順書を作るときに足した。2026-12-10）、`gz sim --version` が Harmonic の版（8.x）を表示し、`ros2 pkg list` に `ros_gz_sim` と `ros_gz_bridge` が出る。
 
 ### フェーズ1: URDF の台車
 
@@ -108,7 +108,7 @@
 | フェーズ | 手順書 | 状態 |
 |---|---|---|
 | 0 | [`docs/phase0_overview.md`](phase0_overview.md) | 作成済み（2026-11-09） |
-| 環境構築 | `docs/setup_ros2_gazebo.md` | 未作成 |
+| 環境構築 | [`docs/setup_ros2_gazebo.md`](setup_ros2_gazebo.md) | 作成済み（2026-12-10） |
 | 1-1・1-2 | [`docs/phase1_1_urdf.md`](phase1_1_urdf.md)・[`docs/phase1_2_gazebo.md`](phase1_2_gazebo.md) | 1-1は作成済み（2026-11-09）。1-2は作成済み（2026-11-11） |
 | 2-1・2-2 | [`docs/phase2_1_kinematics.md`](phase2_1_kinematics.md)・[`docs/phase2_2_drive_node.md`](phase2_2_drive_node.md) | 2-1は作成済み（2026-11-11）。2-2は作成済み（2026-11-14） |
 | 3-1・3-2 | [`docs/phase3_1_odometry.md`](phase3_1_odometry.md)・[`docs/phase3_2_ros2_control.md`](phase3_2_ros2_control.md) | 3-1・3-2（任意）とも作成済み（2026-11-14） |
