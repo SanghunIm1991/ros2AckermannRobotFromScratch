@@ -502,7 +502,7 @@ source ~/ros2_ws/install/setup.bash
 ros2 run ackermann_drive wall_gap_meter
 ```
 
-**期待する結果**（T3 の表示。時刻は実行ごとに変わる。T1 と T2 の表示は、フェーズ4-1の6-1節とフェーズ2-2の6-1節と同じ）:
+**期待する結果**（T3 の表示。6-2節とは別の実行の表示。時刻は実行ごとに変わる。T1 と T2 の表示は、フェーズ4-1の6-1節とフェーズ2-2の6-1節と同じ）:
 
 ```text
 [INFO] [1797000306.765615189] [wall_gap_meter]: right_gap=1.500 m, elapsed=0 s, max_err=0.000 m (0 samples)
@@ -601,6 +601,8 @@ ros2 run ackermann_drive wall_follower --ros-args -p k_angle:=0.0
 
   ```bash
   # T2
+  source ~/ros2_ws/install/setup.bash
+
   ros2 run ackermann_drive ackermann_drive --ros-args -p cmd_timeout:=2.0
   ```
 

@@ -574,6 +574,8 @@ ros2 run ackermann_drive obstacle_avoider --ros-args -p stop_distance:=0.3 -p cl
 
   ```bash
   # T2
+  source ~/ros2_ws/install/setup.bash
+
   ros2 run ackermann_drive ackermann_drive --ros-args -p cmd_timeout:=2.0
   ```
 
