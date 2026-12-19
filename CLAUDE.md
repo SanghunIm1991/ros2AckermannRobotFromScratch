@@ -45,6 +45,7 @@
 - コミットは `git-conventions` スキルに従う（author・committer はユーザー本人の GitHub の noreply アドレス、接頭辞 `[claude]`、`Co-Authored-By` トレーラー）。最初のコミットの前に `user.email` が noreply であることを確かめた（2026-11-07）。
 - **`git push` は都度確認**（コミットとセットにしない）。公開範囲の変更も実行前に承認を得る。
 - リポジトリは GitHub で Public、ブランチは `main`。push＝公開なので、**最初の push の前に `public-release-review` スキルで点検し**、以後も push の前に毎回、[`dev/public_release_review.md`](dev/public_release_review.md) の機械点検と目視点検を行い、4節の実施記録に1行を足す。点検には、上の「一般化の規則」の語の一覧による点検を含める。
+- 公開済みの手順書の設定・判定・完了条件を変えた直しは、**push の前に1回、独立したレビューに出す**（2026-12-19、ユーザー判断。push の後のレビューで、ほかの節の直し漏れが見つかったため）。
 - ライセンスは、コードとコマンドが Apache-2.0、文章と図が CC BY 4.0、著作権者 `SanghunIm1991`（2026-11-07、ユーザー判断）。第三者の著作物を載せたら、`LICENSE` の3節に一覧する。
 - 公開する前提で、次を常に意識する（親プロジェクトと同じ）。
   - セキュリティ: 認証情報・API キー・個人情報・PC 固有の機微情報（ユーザー名入りの絶対パス・PC の実測値・PC の用途）を含めない。push の前に、追跡するファイルの内容と `git log` のメタデータ（author・committer の名前・email）を点検する。
@@ -59,7 +60,7 @@
 - **シェル**: PowerShell ツールはなく、Bash を使う。グローバルの「PowerShell ツール利用時の技術的な罠」「Windows 開発者モード」等の Windows 固有の記述は適用しない（Markdown・mermaid の表示の罠は、WSL でも使う汎用スキル `markdown-mermaid` にある）。
 - **Python**: `py` ランチャーは使えない。`python3`（3.12 系）を使う。ROS 2 の Python パッケージは apt 由来のシステムの Python に依存するため、`pip install` でシステム側へ入れない。パッケージの導入が必要な場合は venv を使い、導入前にユーザーへ確認する。
 - **環境は分けない**: 既に入っている ROS 2 Jazzy と Gazebo（親プロジェクトのために入れたもの）を共通で使う。分ける必要が出てきたら、その時点でユーザーに相談する。
-- **ROS 2・Gazebo の起動**: Claude がノード・Gazebo を起動して確かめるときは、毎回、目的と影響を説明して承認を得る。ユーザーの練習と混ざらないように、ROS 2 は `ROS_AUTOMATIC_DISCOVERY_RANGE=LOCALHOST` と別の `ROS_DOMAIN_ID`、Gazebo は `GZ_IP=127.0.0.1` と別の `GZ_PARTITION` を付け、Gazebo は画面なし（`gz sim -s`）で起動する。ログは `stdbuf -oL -eL` で行バッファにし、`ROS_LOG_DIR`・`HOME`・`GZ_HOMEDIR` を使い捨ての場所に向ける。止めるときは `pkill -f` を使わず、PID を確かめて止める（`gz sim` は `timeout -k 5 -s INT <秒>` の形）。詳しい確かめ方は、ドローンの教材の `dev/handoff_from_parent.md` の5-2節（ほかのシミュレーションと分ける方法）と6-1節（確かめ方・止め方・ログの置き場所）。
+- **ROS 2・Gazebo の起動**: Claude がノード・Gazebo を起動して確かめるときは、毎回、目的と影響を説明して承認を得る。ユーザーの練習と混ざらないように、ROS 2 は `ROS_AUTOMATIC_DISCOVERY_RANGE=LOCALHOST` と別の `ROS_DOMAIN_ID`、Gazebo は `GZ_IP=127.0.0.1` と別の `GZ_PARTITION` を付け、Gazebo は画面なし（`gz sim -s`）で起動する。ログは `stdbuf -oL -eL` で行バッファにし、`ROS_LOG_DIR`・`HOME`・`GZ_HOMEDIR` を使い捨ての場所に向ける。止めるときは `pkill -f` を使わず、PID を確かめて止める（`gz sim` は `timeout -k 5 -s INT <秒>` の形）。シミュレーションは1つずつ動かし、同時に2つ以上動かさない（台車を止めたままの確認も同じ。2026-12-19、ユーザー判断）。詳しい確かめ方は、ドローンの教材の `dev/handoff_from_parent.md` の5-2節（ほかのシミュレーションと分ける方法）と6-1節（確かめ方・止め方・ログの置き場所）。
 - **セキュリティ**: グローバルのセキュリティのルール（機微情報の扱い、外部送信の確認、著作権・個人情報への配慮）は環境を問わず有効。作業に関係しないファイルにはアクセスしない。
 - **GUI**: WSLg のウィンドウ（Gazebo・RViz2・`rqt` 等）を Claude が起動して目視で確かめることは、グローバルの方針どおり避ける（ユーザーに依頼する）。
 
