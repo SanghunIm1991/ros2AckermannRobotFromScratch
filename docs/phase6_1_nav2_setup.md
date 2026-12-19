@@ -388,6 +388,7 @@ global_costmap:
           data_type: LaserScan
           clearing: true
           marking: true
+          max_obstacle_height: 2.0
           raytrace_max_range: 8.0
           obstacle_max_range: 7.5
       inflation_layer:
@@ -417,6 +418,7 @@ local_costmap:
           data_type: LaserScan
           clearing: true
           marking: true
+          max_obstacle_height: 2.0
           raytrace_max_range: 3.0
           obstacle_max_range: 2.5
       inflation_layer:
@@ -438,8 +440,8 @@ local_costmap:
   - `lookup_table_size: 5.0`: 2-4節の表の広さ [m]。部屋（4 m × 3 m）の広さ程度にした。表の範囲の外は、その都度計算するので、表を小さくしても経路の正しさは変わらず、起動が速くなる。作成時は、この行を書かない（既定の広さで、ログによると 20 m 四方）と、起動のときに表を作るのに数十秒かかり、5 m では数秒に縮んだ。計画された経路は、同じだった。
 - **`controller_server`**: 追従器（Regulated Pure Pursuit。後退を許す `allow_reversing: true`、その場で回らない `use_rotate_to_heading: false`）と、目的地に着いたかの判定（位置 0.15 m・向き 0.35 rad 以内）と、進んでいるかの判定。働きと値の決め方は、フェーズ6-2で学ぶ。
 - **`behavior_server`・`bt_navigator`**: TF のフレームの名前と、オドメトリのトピックだけを書き、ほかは既定値（フェーズ6-2で学ぶ）。
-- **`global_costmap`**: 2-3節のとおり。`footprint` は、台車の外形の長方形の四隅（`base_footprint` から見た x・y）で、文字列で書く。障害物の層の `raytrace_max_range`（光線が通り抜けた所を消す距離）は LiDAR の上限 8.0 m、`obstacle_max_range`（障害物を書き込む距離）は、少し短い 7.5 m にした。
-- **`local_costmap`**: 台車の周り 2 m 四方（`rolling_window: true`・`width`・`height`）を `odom` の座標で持つ。台車の近くだけを見るので、障害物の層の距離も短くした。
+- **`global_costmap`**: 2-3節のとおり。`footprint` は、台車の外形の長方形の四隅（`base_footprint` から見た x・y）で、文字列で書く。障害物の層の `raytrace_max_range`（光線が通り抜けた所を消す距離）は LiDAR の上限 8.0 m、`obstacle_max_range`（障害物を書き込む距離）は、少し短い 7.5 m にした。`max_obstacle_height`（使う点の高さの上限）は、必ず書く。`scan` の下に書かないと、既定値の 0.0 m になり、地面から 0.10 m の高さにある LiDAR の点が、すべて捨てられる（`ERROR` は出ず、障害物の層が空のままになる）。この教材では、LiDAR の高さより十分に高い 2.0 m にした。
+- **`local_costmap`**: 台車の周り 2 m 四方（`rolling_window: true`・`width`・`height`）を `odom` の座標で持つ。台車の近くだけを見るので、障害物の層の距離も短くした。`max_obstacle_height` は、こちらの `scan` の下にも書く。
 
 ### 5-2. launch のファイル
 
