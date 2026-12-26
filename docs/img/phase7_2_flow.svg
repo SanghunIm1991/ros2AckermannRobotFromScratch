@@ -1,0 +1,59 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1420 630" width="1420" height="630" font-family="'Noto Sans CJK JP','Noto Sans JP','Hiragino Sans','Yu Gothic',Meiryo,sans-serif" font-size="14" role="img" aria-label="フェーズ7-2で動かすものと、データの流れ。T1 の Gazebo と ros_gz_bridge は、低い箱を足した部屋で台車を動かし、LiDAR の走査 /scan、深度カメラの点群 /camera/points、真の位置 /ground_truth/odom を ROS 2 へ中継する。T4 の Nav2 の2つのコストマップは、/scan を障害物の層 obstacle_layer に、/camera/points を別の障害物の層 camera_layer（このページで足す）に書き込み、層を重ねる。T4 の計画器と追従器は、重ねたコストマップを使って /cmd_vel を出し、T2 の ackermann_drive が、舵の角度と後輪の速さに直して台車を動かす。T7 から目的地を /goal_pose に出すと、T4 の Nav2 と、T5 の low_box_monitor（このページで書く）が受ける。low_box_monitor は、真の位置と、2つのコストマップも受けて、低い箱との隙間と、低い箱のマスの数を表示し、着いた結果を判定する。T3 の ackermann_odometry、T4 の map_server と amcl、TF、任意の RViz2 は、図を簡単にするため描いていない">
+<title>フェーズ7-2で動かすものと、データの流れ。T1 の Gazebo と ros_gz_bridge は、低い箱を足した部屋で台車を動かし、LiDAR の走査 /scan、深度カメラの点群 /camera/points、真の位置 /ground_truth/odom を ROS 2 へ中継する。T4 の Nav2 の2つのコストマップは、/scan を障害物の層 obstacle_layer に、/camera/points を別の障害物の層 camera_layer（このページで足す）に書き込み、層を重ねる。T4 の計画器と追従器は、重ねたコストマップを使って /cmd_vel を出し、T2 の ackermann_drive が、舵の角度と後輪の速さに直して台車を動かす。T7 から目的地を /goal_pose に出すと、T4 の Nav2 と、T5 の low_box_monitor（このページで書く）が受ける。low_box_monitor は、真の位置と、2つのコストマップも受けて、低い箱との隙間と、低い箱のマスの数を表示し、着いた結果を判定する。T3 の ackermann_odometry、T4 の map_server と amcl、TF、任意の RViz2 は、図を簡単にするため描いていない</title>
+<defs><marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#333333"/></marker><marker id="s" viewBox="0 0 10 10" refX="1" refY="5" markerWidth="8" markerHeight="8" orient="auto"><path d="M10,0 L0,5 L10,10 z" fill="#333333"/></marker></defs>
+<rect x="0" y="0" width="1420" height="630" fill="#ffffff"/>
+<g fill="#1a1a1a">
+<path d="M260,125 L400,125" fill="none" stroke="#333333" stroke-width="1.6" marker-end="url(#a)"/>
+<path d="M640,125 L780,125" fill="none" stroke="#333333" stroke-width="1.6" marker-end="url(#a)"/>
+<path d="M1020,125 L1160,125" fill="none" stroke="#333333" stroke-width="1.6" marker-end="url(#a)"/>
+<path d="M1280,70 L1280,40 L140,40 L140,70" fill="none" stroke="#333333" stroke-width="1.6" marker-end="url(#a)"/>
+<path d="M200,180 L200,305 L400,305" fill="none" stroke="#333333" stroke-width="1.6" marker-end="url(#a)"/>
+<path d="M640,305 L820,305 L820,180" fill="none" stroke="#333333" stroke-width="1.6" marker-end="url(#a)"/>
+<path d="M900,180 L900,430" fill="none" stroke="#333333" stroke-width="1.6" marker-end="url(#a)"/>
+<path d="M1280,430 L1280,305 L980,305 L980,180" fill="none" stroke="#333333" stroke-width="1.6" marker-end="url(#a)"/>
+<path d="M1160,485 L1020,485" fill="none" stroke="#333333" stroke-width="1.6" marker-end="url(#a)"/>
+<path d="M80,180 L80,485 L780,485" fill="none" stroke="#333333" stroke-width="1.6" marker-end="url(#a)"/>
+<rect x="20" y="70" width="240" height="110" rx="8" fill="#eef7ee" stroke="#3a8a3a" stroke-width="1.5"/>
+<rect x="400" y="70" width="240" height="110" rx="8" fill="#f3eefa" stroke="#7a5aa6" stroke-width="1.5"/>
+<rect x="780" y="70" width="240" height="110" rx="8" fill="#f3eefa" stroke="#7a5aa6" stroke-width="1.5"/>
+<rect x="1160" y="70" width="240" height="110" rx="8" fill="#f3eefa" stroke="#7a5aa6" stroke-width="1.5"/>
+<rect x="400" y="250" width="240" height="110" rx="8" fill="#fff4e5" stroke="#c77d1a" stroke-width="1.5"/>
+<rect x="780" y="430" width="240" height="110" rx="8" fill="#fff4e5" stroke="#c77d1a" stroke-width="1.5"/>
+<rect x="1160" y="430" width="240" height="110" rx="8" fill="#f3eefa" stroke="#7a5aa6" stroke-width="1.5"/>
+<text x="140" y="109" text-anchor="middle" font-weight="bold">Gazebo・bridge（T1）</text>
+<text x="140" y="129" text-anchor="middle">低い箱のある部屋で</text>
+<text x="140" y="149" text-anchor="middle">台車を動かす</text>
+<text x="520" y="109" text-anchor="middle" font-weight="bold">obstacle_layer（T4）</text>
+<text x="520" y="129" text-anchor="middle">LiDAR の走査を</text>
+<text x="520" y="149" text-anchor="middle">書き込む層</text>
+<text x="900" y="109" text-anchor="middle" font-weight="bold">Nav2（T4）</text>
+<text x="900" y="129" text-anchor="middle">層を重ねたコストマップで</text>
+<text x="900" y="149" text-anchor="middle">計画して追従する</text>
+<text x="1280" y="109" text-anchor="middle" font-weight="bold">ackermann_drive（T2）</text>
+<text x="1280" y="129" text-anchor="middle">指令を舵の角度と</text>
+<text x="1280" y="149" text-anchor="middle">後輪の速さに直す</text>
+<text x="520" y="289" text-anchor="middle" font-weight="bold">camera_layer（T4）</text>
+<text x="520" y="309" text-anchor="middle">深度カメラの点群を</text>
+<text x="520" y="329" text-anchor="middle">書き込む層</text>
+<text x="900" y="469" text-anchor="middle" font-weight="bold">low_box_monitor（T5）</text>
+<text x="900" y="489" text-anchor="middle">箱との隙間とマスの数を</text>
+<text x="900" y="509" text-anchor="middle">表示し、結果を判定する</text>
+<text x="1280" y="479" text-anchor="middle" font-weight="bold">ros2 topic pub（T7）</text>
+<text x="1280" y="499" text-anchor="middle">目的地を出す</text>
+<text x="330" y="117" text-anchor="middle" font-size="13">/scan</text>
+<text x="710" y="117" text-anchor="middle" font-size="13">重ねる</text>
+<text x="1090" y="117" text-anchor="middle" font-size="13">/cmd_vel</text>
+<text x="710" y="32" text-anchor="middle" font-size="13">舵と後輪の指令</text>
+<text x="304" y="297" text-anchor="middle" font-size="13">/camera/points</text>
+<text x="710" y="297" text-anchor="middle" font-size="13">重ねる</text>
+<text x="908" y="390" text-anchor="start" font-size="13">2つのコストマップ</text>
+<text x="1154" y="297" text-anchor="middle" font-size="13">/goal_pose</text>
+<text x="1090" y="477" text-anchor="middle" font-size="13">/goal_pose</text>
+<text x="520" y="477" text-anchor="middle" font-size="13">/ground_truth/odom</text>
+<rect x="20" y="567" width="20" height="14" rx="3" fill="#fff4e5" stroke="#c77d1a" stroke-width="1.5"/>
+<text x="48" y="580">このページで足すもの</text>
+<rect x="400" y="567" width="20" height="14" rx="3" fill="#f3eefa" stroke="#7a5aa6" stroke-width="1.5"/>
+<text x="428" y="580">ROS 2 のノード・層・コマンド</text>
+<rect x="780" y="567" width="20" height="14" rx="3" fill="#eef7ee" stroke="#3a8a3a" stroke-width="1.5"/>
+<text x="808" y="580">Gazebo（シミュレータ）</text>
+</g></svg>
